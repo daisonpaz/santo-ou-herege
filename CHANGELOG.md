@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1] — 2026-11-22
+
+### Alterado
+- Novo título: "Oportet haereses esse", com "Santo ou Herege?" como subtítulo e 1Cor 11,19 como epígrafe na tela inicial.
+
 ## [0.3.0] — 2026-11-13
 
 ### Adicionado

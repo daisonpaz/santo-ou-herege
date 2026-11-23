@@ -1,4 +1,9 @@
-# Santo ou Herege?
+# Oportet haereses esse — Santo ou Herege?
+
+> *"Nam oportet et haereses esse, ut et qui probati sunt, manifesti fiant in vobis."* (1Cor 11,19, Vulgata)
+> "Convém que haja até heresias, para que se manifestem entre vós os que são provados."
+
+O título vem da tradição de ler esse versículo como explicação do papel das heresias na história: foi respondendo a elas que a Igreja formulou com precisão a sua fé (Niceia diante de Ário, Calcedônia diante de Nestório e Eutiques). Em Paulo, *haireseis* designa sobretudo as facções da comunidade de Corinto; o sentido doutrinal é o da leitura posterior, já presente em Santo Agostinho.
 
 Teste interativo de doutrina católica. O jogador responde a afirmações e dilemas históricos e descobre de quais santos, Doutores da Igreja e hereges históricos está mais próximo.
 

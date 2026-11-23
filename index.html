@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santo ou Herege? — Teste de Doutrina Católica</title>
+<title>Oportet haereses esse — Santo ou Herege?</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235a1a24' stroke='%23c9a24a' stroke-width='8'/%3E%3Cpath d='M50 14V86M14 50H86' stroke='%23c9a24a' stroke-width='9'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23c9a24a' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23e6c97a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -32,6 +32,9 @@ button{font-family:inherit;cursor:pointer}
 .hero{text-align:center;padding:30px 0 10px}
 .rose{width:96px;height:96px;margin:0 auto 10px}
 .hero h1{font-size:clamp(30px,6vw,48px);margin:6px 0 4px;color:var(--gold2)}
+.hero .tag2{font-family:Cinzel,serif;font-size:clamp(16px,3vw,21px);color:#e9dcc4;letter-spacing:.06em;margin:2px 0 10px}
+.hero .epi{font-style:italic;font-size:17px;color:#cdbda3;max-width:560px;margin:0 auto 14px}
+.hero .epi span{font-style:normal;color:var(--gold)}
 .hero p.sub{font-size:21px;color:#e9dcc4;max-width:620px;margin:8px auto 0}
 .stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0}
 .stat{border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:10px 16px;background:rgba(0,0,0,.2);min-width:150px}
@@ -144,8 +147,10 @@ summary{cursor:pointer;color:var(--wine2);font-style:italic;font-size:16px}
       </g>
       <circle cx="50" cy="50" r="6" fill="#e6c97a"/>
     </svg>
-    <div class="orn cinzel" style="font-size:13px">✠ Teste de doutrina ✠</div>
-    <h1>Santo ou Herege?</h1>
+    <div class="orn cinzel" style="font-size:13px">✠ Teste de doutrina católica ✠</div>
+    <h1>Oportet haereses esse</h1>
+    <div class="tag2">Santo ou Herege?</div>
+    <p class="epi">"Convém que haja até heresias, para que se manifestem entre vós os que são provados." <span>(1Cor 11,19)</span></p>
     <p class="sub">Descubra de quais santos, Doutores da Igreja ou hereges históricos você está mais perto, das questões sobre a Trindade às imagens nos altares.</p>
   </div>
 
@@ -641,7 +646,7 @@ function results(){
     requestAnimationFrame(()=>setTimeout(()=>el.querySelector(".mk").style.left=pos+"%",80));
   });
 
-  window._summary = `Santo ou Herege? — ${pct}% de ortodoxia: "${v.t}". Afinidades: ` + top.slice(0,4).map(f=>`${f.fig} ${f.val}%`).join(", ");
+  window._summary = `Oportet haereses esse (Santo ou Herege?) — ${pct}% de ortodoxia: "${v.t}". Afinidades: ` + top.slice(0,4).map(f=>`${f.fig} ${f.val}%`).join(", ");
   show("result");
 }
 
