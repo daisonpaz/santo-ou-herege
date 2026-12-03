@@ -46,7 +46,7 @@ Cada **eixo** é uma controvérsia real. As pontas são dois erros opostos e o c
 
   O título do "Aprofundar" mostra quantas respostas do eixo foram ortodoxas (ex.: "2 de 2 ortodoxas").
 
-## Conteúdo atual (v0.3.0)
+## Conteúdo atual (v0.3.2)
 
 | Ramo | Eixo | Polo esquerdo | Centro | Polo direito | Versão |
 |---|---|---|---|---|---|
@@ -165,6 +165,7 @@ A tela inicial fica no HTML, dentro de `<section id="start">`, e não é gerada 
 - **Contadores** (`.stats`): hoje mostram "12 eixos", "6 ramos" e "24 erros". Conte dois erros por eixo. Eles descrevem a versão mais completa disponível.
 - **Cartões das versões** (`.ver`): número de perguntas e tempo estimado, em torno de 20 a 25 segundos por pergunta.
 - **Como funciona** (`.how`): só precisa mudar se a mecânica do teste mudar.
+- **Origem e motivação** (`<details class="motiv">`): texto do autor, fechado por padrão. Cada parágrafo é um `<p>`; a nota de rodapé fica no `<p class="nota">` do fim, ligada ao número no texto pelos ids `ref-hanwell` e `nota-hanwell`.
 
 ### Ativar a versão longa
 

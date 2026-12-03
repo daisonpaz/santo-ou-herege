@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.2] — 2026-12-03
+
+### Adicionado
+- Tela inicial: seção recolhível "Origem e motivação deste trabalho", com o texto do autor, a nota sobre o Manicômio de Hanwell e um link para este README.
+
 ## [0.3.1] — 2026-11-22
 
 ### Alterado
