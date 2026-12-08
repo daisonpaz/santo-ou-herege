@@ -9,6 +9,9 @@
 - Links para os artigos na tela inicial e no rodapé do resultado.
 - Configuração do Jekyll (`_config.yml`, `_layouts/`, `_includes/`, `assets/artigos.css`), usada pelo GitHub Pages para montar as páginas dos artigos a partir dos arquivos Markdown.
 
+### Alterado
+- Dilema da Trindade: rótulo "Niceia, 325" trocado por "Rímini, 359", data em que a fórmula "semelhante ao Pai" foi imposta.
+
 ## [0.3.2] — 2026-12-03
 
 ### Adicionado
