@@ -134,6 +134,8 @@ summary{cursor:pointer;color:var(--wine2);font-style:italic;font-size:16px}
 .rq .badge{display:block;font-family:Cinzel,serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .rq li.ok .badge{color:#2f6a3a}
 .rq li.her .badge{color:var(--red)}
+.rq li .art{display:block;margin-top:4px;font-size:14px;font-style:italic;color:var(--wine2)}
+.rq li .art:hover{color:var(--red)}
 .disc{margin-top:36px;font-size:15px;color:#bfae93;text-align:center}
 .disc a{color:var(--gold2)}
 .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -200,6 +202,7 @@ summary{cursor:pointer;color:var(--wine2);font-style:italic;font-size:16px}
       <li>Os nomes das heresias só aparecem no final, junto com a história de cada uma, o concílio que tratou dela e os parágrafos do Catecismo.</li>
     </ul>
     <p class="small" style="margin:10px 0 0">É um jogo para estudar e brincar, no máximo, um instrumento de avaliação teológica. Nenhuma fogueira será acesa! ;)</p>
+    <p class="small" style="margin:6px 0 0">Para estudar cada erro com calma, veja os <a href="artigos/" style="color:var(--gold2)">artigos sobre as heresias</a>.</p>
   </div>
 
   <details class="motiv">
@@ -258,7 +261,7 @@ summary{cursor:pointer;color:var(--wine2);font-style:italic;font-size:16px}
     <button class="btn" id="again">Refazer o teste</button>
     <button class="btn ghost" id="copy">Copiar resultado</button>
   </div>
-  <p class="disc">Fontes: Catecismo da Igreja Católica (<a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">texto integral no vatican.va</a>), decretos dos concílios e obras dos Padres citados.<br>É um jogo de estudo. As afinidades indicam proximidade com posições históricas, não um juízo sobre a fé de ninguém.</p>
+  <p class="disc">Fontes: Catecismo da Igreja Católica (<a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">texto integral no vatican.va</a>), decretos dos concílios e obras dos Padres citados. Veja também os <a href="artigos/">artigos sobre as heresias</a>.<br>É um jogo de estudo. As afinidades indicam proximidade com posições históricas, não um juízo sobre a fé de ninguém.</p>
 </section>
 
 </div>
@@ -325,34 +328,34 @@ const QUESTIONS = [
  // TRINDADE
  {axis:"trindade", nivel:1, tipo:"Afirmação", q:"Pai, Filho e Espírito Santo: o que são, exatamente?",
   o:[
-   {p:-1, t:"Três modos, ou 'máscaras', pelos quais o único Deus se mostra: como Pai na criação, como Filho na redenção, como Espírito na Igreja.", c:"Protege ao máximo a unidade de Deus: não há risco de parecer que adoramos três deuses. Os nomes seriam funções, como um homem que é ao mesmo tempo pai, filho e marido."},
+   {p:-1, a:"modalismo", t:"Três modos, ou 'máscaras', pelos quais o único Deus se mostra: como Pai na criação, como Filho na redenção, como Espírito na Igreja.", c:"Protege ao máximo a unidade de Deus: não há risco de parecer que adoramos três deuses. Os nomes seriam funções, como um homem que é ao mesmo tempo pai, filho e marido."},
    {p:0, t:"Um só Deus em três Pessoas realmente distintas e iguais em divindade, que se distinguem apenas pelas relações de origem entre elas.", c:"Tenta manter as duas coisas ao mesmo tempo: unidade total da natureza divina e distinção real das Pessoas. O Filho não é o Pai, mas é tudo o que o Pai é, exceto ser Pai."},
-   {p:1, t:"O Pai é o Deus supremo; o Filho é a primeira e mais perfeita criatura, por meio da qual o Pai criou todo o resto.", c:"Explica com uma lógica simples por que Jesus diz 'o Pai é maior do que eu' (Jo 14,28) e reza ao Pai. Preserva a ideia de que só há um Deus sem origem."}
+   {p:1, a:"arianismo", t:"O Pai é o Deus supremo; o Filho é a primeira e mais perfeita criatura, por meio da qual o Pai criou todo o resto.", c:"Explica com uma lógica simples por que Jesus diz 'o Pai é maior do que eu' (Jo 14,28) e reza ao Pai. Preserva a ideia de que só há um Deus sem origem."}
   ]},
  {axis:"trindade", nivel:1, tipo:"Dilema · Niceia, 325", q:"Você é bispo e precisa votar. A palavra em disputa é homoousios: o Filho é 'da mesma substância' do Pai. Ela não aparece na Bíblia. Como você vota?",
   o:[
    {p:0, t:"A favor. A palavra não está na Bíblia, mas diz exatamente o que a Bíblia ensina: 'Eu e o Pai somos um' (Jo 10,30).", c:"Às vezes uma palavra técnica nova é necessária para fechar a porta a uma interpretação errada da Escritura, já que os dois lados citavam os mesmos versículos."},
-   {p:1, t:"Contra. Prefiro dizer só que o Filho é 'semelhante' ao Pai. Melhor ficar com as palavras da Escritura e evitar filosofia.", c:"Era a posição de muitos bispos moderados da época. Soa prudente e bíblica, mas deixa espaço aberto para dizer que o Filho é inferior ao Pai."},
-   {p:-1, t:"A favor, e com entusiasmo: se o Filho tem a mesma substância, então Pai e Filho são, no fundo, a mesma Pessoa com nomes diferentes.", c:"Era exatamente o que os adversários de Niceia temiam: que o termo apagasse a distinção entre as Pessoas. Marcelo de Ancira foi acusado de seguir por esse caminho."}
+   {p:1, a:"homeismo", t:"Contra. Prefiro dizer só que o Filho é 'semelhante' ao Pai. Melhor ficar com as palavras da Escritura e evitar filosofia.", c:"Era a posição de muitos bispos moderados da época. Soa prudente e bíblica, mas deixa espaço aberto para dizer que o Filho é inferior ao Pai."},
+   {p:-1, a:"marcelianismo", t:"A favor, e com entusiasmo: se o Filho tem a mesma substância, então Pai e Filho são, no fundo, a mesma Pessoa com nomes diferentes.", c:"Era exatamente o que os adversários de Niceia temiam: que o termo apagasse a distinção entre as Pessoas. Marcelo de Ancira foi acusado de seguir por esse caminho."}
   ]},
  // CRIAÇÃO
  {axis:"criacao", nivel:1, tipo:"Afirmação", q:"O mundo material (corpo, natureza, sexualidade, comida): o que ele é diante de Deus?",
   o:[
-   {p:-1, t:"Uma prisão. O espírito é bom, e a matéria é obra de um poder inferior; salvar-se é escapar do corpo.", c:"Explica de forma simples de onde vêm o mal e o sofrimento: da matéria, não do Deus bom. Atraiu muitos ascetas sinceros."},
+   {p:-1, a:"dualismo-gnostico", t:"Uma prisão. O espírito é bom, e a matéria é obra de um poder inferior; salvar-se é escapar do corpo.", c:"Explica de forma simples de onde vêm o mal e o sofrimento: da matéria, não do Deus bom. Atraiu muitos ascetas sinceros."},
    {p:0, t:"Uma criação boa, feita livremente por Deus a partir do nada e distinta d'Ele; ferida pelo pecado, mas destinada à redenção, inclusive o corpo.", c:"Afirma ao mesmo tempo a bondade da criação e sua distinção total em relação ao Criador. Por isso a Igreja crê na ressurreição da carne, não só na sobrevivência da alma."},
-   {p:1, t:"Uma manifestação do próprio Deus. Deus e a natureza são, no fundo, a mesma realidade.", c:"Dá um sentido sagrado a tudo o que existe e elimina a distância entre Deus e o mundo. Atrai muitos que buscam uma espiritualidade ligada à natureza."}
+   {p:1, a:"panteismo", t:"Uma manifestação do próprio Deus. Deus e a natureza são, no fundo, a mesma realidade.", c:"Dá um sentido sagrado a tudo o que existe e elimina a distância entre Deus e o mundo. Atrai muitos que buscam uma espiritualidade ligada à natureza."}
   ]},
  {axis:"criacao", nivel:1, tipo:"Dilema · Na paróquia", q:"Um grupo propõe um retiro ensinando que o corpo é 'o túmulo da alma' e que os mais espirituais devem, por princípio, abster-se do casamento e da carne, porque são coisas impuras. Qual sua reação?",
   o:[
-   {p:1, t:"Prefiro outro retiro: imersão na natureza, para me reconectar com o divino que está em todas as coisas.", c:"Reage ao desprezo pela matéria indo ao extremo oposto: o mundo deixa de ser criatura e passa a ser divino."},
-   {p:-1, t:"Participo. Quanto mais longe da matéria, mais perto de Deus.", c:"Parece a radicalidade dos santos penitentes. Os cátaros medievais seguiam exatamente esse caminho, e seus 'perfeitos' recusavam casamento, carne, ovos e leite."},
+   {p:1, a:"nova-era", t:"Prefiro outro retiro: imersão na natureza, para me reconectar com o divino que está em todas as coisas.", c:"Reage ao desprezo pela matéria indo ao extremo oposto: o mundo deixa de ser criatura e passa a ser divino."},
+   {p:-1, a:"encratismo", t:"Participo. Quanto mais longe da matéria, mais perto de Deus.", c:"Parece a radicalidade dos santos penitentes. Os cátaros medievais seguiam exatamente esse caminho, e seus 'perfeitos' recusavam casamento, carne, ovos e leite."},
    {p:0, t:"Jejum e celibato são bons como oferta livre; proibi-los porque a matéria seria impura é outra coisa. São Paulo chama isso de 'doutrina de demônios' (1Tm 4,1-4).", c:"Distingue ascese (renunciar a um bem por um bem maior) de dualismo (renunciar porque a coisa seria má em si)."}
   ]},
  // HUMANIDADE DE CRISTO
  {axis:"humanidade", nivel:1, tipo:"Afirmação", q:"Quando Jesus chorou diante do túmulo de Lázaro (Jo 11,35), o que aconteceu?",
   o:[
-   {p:-1, t:"Foi uma aparência. Deus não pode realmente sofrer nem chorar; o corpo de Cristo era como uma visão, para nos ensinar.", c:"Protege a dignidade divina: parece indigno que Deus sinta fome, sono ou medo. Muitos cristãos dos primeiros séculos pensavam assim."},
-   {p:1, t:"Chorou como qualquer homem, porque era um homem: o melhor de todos, tão unido a Deus que foi adotado como Filho no batismo do Jordão.", c:"Valoriza a humanidade de Jesus e o apresenta como modelo ao nosso alcance. Lê ao pé da letra a voz do batismo: 'Tu és meu Filho'."},
+   {p:-1, a:"docetismo", t:"Foi uma aparência. Deus não pode realmente sofrer nem chorar; o corpo de Cristo era como uma visão, para nos ensinar.", c:"Protege a dignidade divina: parece indigno que Deus sinta fome, sono ou medo. Muitos cristãos dos primeiros séculos pensavam assim."},
+   {p:1, a:"adocionismo", t:"Chorou como qualquer homem, porque era um homem: o melhor de todos, tão unido a Deus que foi adotado como Filho no batismo do Jordão.", c:"Valoriza a humanidade de Jesus e o apresenta como modelo ao nosso alcance. Lê ao pé da letra a voz do batismo: 'Tu és meu Filho'."},
    {p:0, t:"Chorou de verdade, com lágrimas humanas. O Filho eterno de Deus assumiu uma natureza humana completa, com corpo, alma e emoções.", c:"'O que não foi assumido não foi salvo' (São Gregório Nazianzeno): se Cristo não assumiu de verdade a humanidade, também não a redimiu."}
   ]},
  {axis:"humanidade", nivel:1, tipo:"Dilema · Antioquia, c. 110", q:"O bispo Inácio está sendo levado a Roma para morrer nas feras. Um grupo de cristãos diz que Cristo não sofreu de verdade na cruz. O que você responderia a eles?",
@@ -431,14 +434,14 @@ const QUESTIONS = [
  // Eixos da versão curta: uma pergunta a mais em cada
  {axis:"trindade", nivel:2, tipo:"Afirmação", q:"E o Espírito Santo, quem é?",
   o:[
-   {p:-1, t:"O próprio Pai, quando age no coração dos fiéis. 'Espírito' é o nome de Deus agindo dentro de nós.", c:"Simplifica: não precisamos pensar em alguém distinto do Pai. Combina com passagens que falam do 'Espírito de Deus' como sua força ou seu sopro."},
+   {p:-1, a:"espirito-santo-como-forca", t:"O próprio Pai, quando age no coração dos fiéis. 'Espírito' é o nome de Deus agindo dentro de nós.", c:"Simplifica: não precisamos pensar em alguém distinto do Pai. Combina com passagens que falam do 'Espírito de Deus' como sua força ou seu sopro."},
    {p:0, t:"A terceira Pessoa da Trindade, 'Senhor que dá a vida', adorado e glorificado com o Pai e o Filho.", c:"É a fórmula acrescentada ao Credo em 381. Jesus fala do Espírito como 'outro Paráclito' (Jo 14,16), alguém distinto dele e do Pai, e manda batizar 'em nome do Pai, do Filho e do Espírito Santo'."},
-   {p:1, t:"Uma criatura superior, servidora do Pai e do Filho, como um anjo mais elevado.", c:"Explica por que a Escritura fala menos do Espírito do que do Pai e do Filho e o mostra sendo 'enviado'. Muitos bispos do séc. IV, os 'pneumatômacos', pensavam assim."}
+   {p:1, a:"pneumatomacos", t:"Uma criatura superior, servidora do Pai e do Filho, como um anjo mais elevado.", c:"Explica por que a Escritura fala menos do Espírito do que do Pai e do Filho e o mostra sendo 'enviado'. Muitos bispos do séc. IV, os 'pneumatômacos', pensavam assim."}
   ]},
  {axis:"criacao", nivel:2, tipo:"Afirmação", q:"No fim dos tempos, o que acontece com o corpo?",
   o:[
-   {p:-1, t:"Nada: fica para trás para sempre. Só a alma, enfim livre, chega a Deus.", c:"Parece mais espiritual: o céu seria pura alma, sem o peso da carne. É a esperança de muitas filosofias antigas."},
-   {p:1, t:"Dissolve-se de volta no Todo divino, assim como a alma; a individualidade termina e tudo volta a ser um.", c:"Promete uma paz total, sem fronteiras entre o eu e Deus. É a esperança de várias espiritualidades orientais e panteístas."},
+   {p:-1, a:"negacao-da-ressurreicao", t:"Nada: fica para trás para sempre. Só a alma, enfim livre, chega a Deus.", c:"Parece mais espiritual: o céu seria pura alma, sem o peso da carne. É a esperança de muitas filosofias antigas."},
+   {p:1, a:"escatologia-panteista", t:"Dissolve-se de volta no Todo divino, assim como a alma; a individualidade termina e tudo volta a ser um.", c:"Promete uma paz total, sem fronteiras entre o eu e Deus. É a esperança de várias espiritualidades orientais e panteístas."},
    {p:0, t:"Ressuscita: o mesmo corpo, transformado e glorioso, unido de novo à alma.", c:"'Creio na ressurreição da carne', diz o Credo. Se a matéria é boa, Deus não a descarta: a redime. O modelo é o corpo ressuscitado de Cristo, que comia e podia ser tocado (Lc 24,39-43)."}
   ]},
  {axis:"humanidade", nivel:2, tipo:"Afirmação", q:"Jesus foi concebido 'por obra do Espírito Santo' e 'nasceu da Virgem Maria'. O que isso quer dizer?",
@@ -660,6 +663,13 @@ function results(){
         li.innerHTML=`<span class="badge"></span><span class="txt"></span>`;
         li.querySelector(".badge").textContent=(o.p===0?"✠ ":"")+pole.tag+(o===chosen?" · sua resposta":"");
         li.querySelector(".txt").textContent=o.t;
+        // link para o artigo da alternativa, quando já publicado (campo "a" da opção)
+        if(o.a){
+          const art=document.createElement("a");
+          art.className="art"; art.href="artigos/"+o.a+"/"; art.target="_blank"; art.rel="noopener";
+          art.textContent="Ler o artigo →";
+          li.appendChild(art);
+        }
         ul.appendChild(li);
       });
       rqs.appendChild(rq);

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] — 2026-12-08
+
+### Adicionado
+- Seção "Artigos" (`/artigos/`), com uma página por alternativa herética: que doutrina é essa, quem a ensinou, quem a combateu e o que a Igreja ensina. Primeira leva: 14 artigos, das questões 1 a 7 (eixos A Trindade, Criação e matéria e Verdadeiro Deus e verdadeiro homem).
+- Página de índice dos artigos, organizada por eixo.
+- No resultado, o "Aprofundar" mostra um link "Ler o artigo" nas alternativas que já têm artigo publicado.
+- Links para os artigos na tela inicial e no rodapé do resultado.
+- Configuração do Jekyll (`_config.yml`, `_layouts/`, `_includes/`, `assets/artigos.css`), usada pelo GitHub Pages para montar as páginas dos artigos a partir dos arquivos Markdown.
+
 ## [0.3.2] — 2026-12-03
 
 ### Adicionado

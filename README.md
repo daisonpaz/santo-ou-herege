@@ -46,7 +46,11 @@ Cada **eixo** é uma controvérsia real. As pontas são dois erros opostos e o c
 
   O título do "Aprofundar" mostra quantas respostas do eixo foram ortodoxas (ex.: "2 de 2 ortodoxas").
 
-## Conteúdo atual (v0.3.2)
+## Artigos
+
+A seção [Artigos](https://daisonpaz.github.io/santo-ou-herege/artigos/) traz uma página para cada alternativa herética do teste, com quatro partes: que doutrina é essa, quem a ensinou, quem a combateu e o que a Igreja ensina. Já publicados: questões 1 a 7 (14 artigos). Os demais entram conforme a revisão avança. Passo a passo em [Publicar um artigo](#publicar-um-artigo).
+
+## Conteúdo atual (v0.4.0)
 
 | Ramo | Eixo | Polo esquerdo | Centro | Polo direito | Versão |
 |---|---|---|---|---|---|
@@ -73,7 +77,17 @@ Nem todos os polos são heresias formalmente condenadas: "Superstição" e "Papo
 
 ## Estrutura do código
 
-Tudo fica em um único arquivo, `index.html`, sem dependências além das Google Fonts.
+O teste fica em um único arquivo, `index.html`, sem dependências além das Google Fonts. Os artigos ficam à parte, em Markdown, e o GitHub Pages os transforma em páginas com o Jekyll:
+
+| Arquivo ou pasta | Função |
+|---|---|
+| `index.html` | o teste inteiro (o Jekyll copia sem alterar) |
+| `_artigos/` | um arquivo `.md` por artigo; o nome do arquivo vira o endereço (`_artigos/modalismo.md` → `/artigos/modalismo/`) |
+| `artigos/index.html` | índice dos artigos, montado sozinho a partir de `_artigos/` |
+| `_layouts/artigo.html` | modelo de página de cada artigo (cabeçalho, navegação anterior/próximo) |
+| `_includes/` | pedaços repetidos: `head.html`, `topo.html` (menu) e `rodape.html` |
+| `assets/artigos.css` | estilo das páginas dos artigos, com a mesma paleta do teste |
+| `_config.yml` | configuração do Jekyll (endereço do site e a coleção `artigos`) |
 
 - `AXES`: lista de eixos. Cada um tem `id`, `ramo`, `nome` e os polos `L`, `C` e `R`, cada polo com `tag` (nome da posição), `fig` (figura histórica), `ini` (inicial do medalhão) e `hist` (texto do "Aprofundar").
 - `QUESTIONS`: lista de perguntas, cada uma com:
@@ -194,6 +208,32 @@ As cores ficam em variáveis no início do `<style>`, dentro de `:root`:
 - A rosácea do topo é um desenho SVG dentro de `.hero`.
 - O favicon (o ícone da aba do navegador) é uma versão simplificada da rosácea, embutida no `<link rel="icon">` do `<head>`. É um SVG codificado como URL: no código, `%23` corresponde a `#` (então `%235a1a24` é a cor `#5a1a24`), `%3C` a `<` e `%3E` a `>`. Para trocar as cores, substitua os códigos depois de `%23`. Para trocar o desenho, escreva o SVG normalmente e converta-o com um codificador de "SVG para data URI".
 - O espectro de cada eixo no resultado usa o gradiente da classe `.spec`: vermelho nas pontas, verde no centro.
+
+### Publicar um artigo
+
+1. Crie um arquivo em `_artigos/`, com o nome da doutrina em minúsculas, sem acentos e com hífens no lugar dos espaços (ex.: `_artigos/nestorianismo.md`). Esse nome vira o endereço da página; depois de publicado, não o troque, para não quebrar links.
+2. Comece o arquivo com o cabeçalho (front matter), entre duas linhas `---`:
+   ```yaml
+   ---
+   title: "Mãe de Cristo, não Mãe de Deus"
+   numero: "10.1"
+   questao: 10
+   ordem: 19
+   doutrina: "Nestorianismo"
+   ramo: "II · Cristo"
+   eixo: "Uma Pessoa, duas naturezas"
+   eixo_id: uniao
+   tipo: Pergunta
+   ---
+   ```
+   - `ordem`: posição do artigo no índice e na navegação anterior/próximo (siga a numeração do documento).
+   - `eixo`: o texto precisa ser igual em todos os artigos do mesmo eixo, porque o índice agrupa por ele.
+   - `tipo`: `Pergunta` ou `Dilema`.
+3. Depois do cabeçalho, cole o texto do artigo em Markdown (do documento, use *Exportar → Markdown*). Para citar outro artigo, use um link assim: `[artigo 4.1]({{ '/artigos/dualismo-gnostico/' | relative_url }})`.
+4. Ligue o artigo ao teste: em `index.html`, na opção correspondente de `QUESTIONS`, acrescente `a:"nestorianismo"` (o nome do arquivo, sem `.md`). O link "Ler o artigo" passa a aparecer no "Aprofundar".
+5. Registre no `CHANGELOG.md` e publique como em [Publicar uma atualização](#publicar-uma-atualização), incluindo os arquivos novos no `git add`.
+
+O Jekyll só roda no GitHub, depois do push. Se uma página não aparecer, veja a aba **Actions** do repositório: um erro no cabeçalho de um artigo aparece ali, com o nome do arquivo.
 
 ### Publicar uma atualização
 

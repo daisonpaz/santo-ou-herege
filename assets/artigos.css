@@ -1,0 +1,66 @@
+/* Páginas dos artigos: mesma paleta e fontes do teste (index.html) */
+:root{
+  --bg:#16100e; --wine:#5a1a24; --wine2:#7a2532;
+  --gold:#c9a24a; --gold2:#e6c97a; --parch:#f2e8d3; --parch2:#e7dabd;
+  --ink:#2a1d17; --muted:#6e5a48; --red:#9b2c2c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  background:radial-gradient(ellipse at top,#2b1a1e 0%,var(--bg) 60%) fixed;
+  color:var(--parch); font-family:"EB Garamond",Georgia,serif; font-size:19px; line-height:1.55;
+  min-height:100vh;
+}
+.wrap{max-width:780px;margin:0 auto;padding:18px 20px 60px}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.04em}
+
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(201,162,74,.25)}
+.topo a{text-decoration:none;font-family:Cinzel,serif;font-size:14px;letter-spacing:.06em}
+.topo .marca{color:var(--gold2)}
+.topo .links a{color:#cdbda3;margin-left:16px}
+.topo .links a:hover,.topo .marca:hover{color:var(--gold)}
+
+.cab{text-align:center;padding:30px 0 18px}
+.rotulo{font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cab h1{font-size:clamp(26px,5vw,38px);color:var(--gold2);margin:8px 0 6px;line-height:1.2}
+.cab .sub{font-size:16px;color:#cdbda3;font-style:italic}
+
+.folha{background:var(--parch);color:var(--ink);border-radius:14px;padding:28px 30px;box-shadow:0 10px 40px rgba(0,0,0,.4);position:relative}
+.folha::before{content:"";position:absolute;inset:6px;border:1px solid rgba(122,37,50,.25);border-radius:10px;pointer-events:none}
+.folha a{color:var(--wine2)}
+.folha a:hover{color:var(--red)}
+.folha p{margin:0 0 14px}
+.folha > p:first-child{color:var(--muted);font-size:17px;margin-bottom:8px}
+.folha blockquote{margin:0 0 20px;padding:12px 16px;background:#fbf6ea;border-left:4px solid var(--red);border-radius:6px;font-size:18px}
+.folha blockquote p{margin:0}
+.folha ul{margin:0 0 16px;padding-left:22px}
+.folha li{margin:5px 0}
+.folha strong{color:var(--wine)}
+
+.seq{display:flex;justify-content:space-between;gap:16px;margin:22px 0 0;font-size:16px}
+.seq a{text-decoration:none;max-width:48%}
+.seq .prox{text-align:right;margin-left:auto}
+
+.intro{background:rgba(0,0,0,.25);border:1px solid rgba(201,162,74,.25);border-radius:12px;padding:16px 22px;margin-bottom:10px}
+.intro p{margin:6px 0}
+.grupo{margin-top:28px}
+.grupo h2{font-size:20px;color:var(--gold2);margin:4px 0 10px}
+.indice{list-style:none;margin:0;padding:0}
+.indice li{margin:8px 0}
+.indice a{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--parch);color:var(--ink);text-decoration:none;border-radius:10px;padding:12px 16px;border:2px solid transparent;transition:border-color .15s}
+.indice a:hover{border-color:var(--gold)}
+.indice .num{font-family:Cinzel,serif;color:var(--wine2);font-weight:700;min-width:2.2em}
+.indice .tit{font-size:18px;flex:1}
+.indice .dou{font-size:14px;color:var(--muted);font-style:italic}
+
+.rod{margin-top:40px;text-align:center;font-size:15px;color:#bfae93}
+.rod p{margin:6px 0}
+
+@media (max-width:520px){
+  body{font-size:18px}
+  .folha{padding:20px 18px}
+  .seq{flex-direction:column}
+  .seq a{max-width:100%}
+}

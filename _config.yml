@@ -1,0 +1,27 @@
+title: "Oportet haereses esse — Santo ou Herege?"
+description: "Teste interativo de doutrina católica e artigos sobre as heresias históricas."
+baseurl: "/santo-ou-herege"
+url: "https://daisonpaz.github.io"
+lang: pt-BR
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Cada arquivo em _artigos/ vira uma página em /artigos/<nome-do-arquivo>/
+collections:
+  artigos:
+    output: true
+    permalink: /artigos/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: artigos
+    values:
+      layout: artigo
+
+exclude:
+  - CHANGELOG.md
+  - README.md
