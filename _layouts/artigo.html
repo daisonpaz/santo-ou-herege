@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="wrap">
+{% include topo.html %}
+
+<header class="cab">
+  <div class="rotulo">{{ page.ramo }} · {{ page.eixo }}</div>
+  <h1>{{ page.title }}</h1>
+  <div class="sub">{{ page.doutrina }} · questão {{ page.questao }} do teste (artigo {{ page.numero }})</div>
+</header>
+
+<article class="folha">
+{{ content }}
+</article>
+
+{% assign lista = site.artigos | sort: "ordem" %}
+{% for a in lista %}{% if a.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign ant = i | minus: 1 %}{% assign prox = i | plus: 1 %}
+<nav class="seq">
+  {% if i > 0 %}{% assign a = lista[ant] %}<a class="ant" href="{{ a.url | relative_url }}">← {{ a.numero }} {{ a.title }}</a>{% else %}<span></span>{% endif %}
+  {% if prox < lista.size %}{% assign a = lista[prox] %}<a class="prox" href="{{ a.url | relative_url }}">{{ a.numero }} {{ a.title }} →</a>{% endif %}
+</nav>
+
+{% include rodape.html %}
+</div>
+</body>
+</html>

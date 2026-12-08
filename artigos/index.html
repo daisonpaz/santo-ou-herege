@@ -1,0 +1,40 @@
+---
+title: Artigos
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="wrap">
+{% include topo.html %}
+
+<header class="cab">
+  <div class="rotulo">Oportet haereses esse</div>
+  <h1>Artigos sobre as heresias</h1>
+</header>
+
+<div class="intro">
+  <p>Cada alternativa errada do teste corresponde a uma doutrina que a Igreja rejeitou ao longo da história. Estes artigos tratam de cada uma delas e respondem a quatro perguntas: que doutrina é essa, quem a ensinou, quem a combateu e o que a Igreja ensina no lugar.</p>
+  <p>Os artigos seguem a ordem da versão média do teste. O número indica a questão: 2.1 e 2.2 são as duas alternativas erradas da questão 2. Novos artigos entram aqui conforme a revisão avança.</p>
+</div>
+
+{% assign lista = site.artigos | sort: "ordem" %}
+{% assign grupos = lista | group_by: "eixo" %}
+{% for g in grupos %}
+<section class="grupo">
+  <div class="rotulo">{{ g.items.first.ramo }}</div>
+  <h2>{{ g.name }}</h2>
+  <ul class="indice">
+  {% for a in g.items %}
+    <li><a href="{{ a.url | relative_url }}"><span class="num">{{ a.numero }}</span> <span class="tit">{{ a.title }}</span> <span class="dou">{{ a.doutrina }}</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+{% include rodape.html %}
+</div>
+</body>
+</html>
